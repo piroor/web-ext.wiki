@@ -1,12 +1,26 @@
-First, install the original `web-ext` normally.
+At first prepare required environment, Node.js LTS.
+On Windows, you just need to install the version from the installer.
+On Ubuntu or Debian, `n` seems the easiest way like:
+
+```bash
+$ sudo apt install nodejs npm
+$ sudo npm install -g n
+$ sudo n lts
+$ sudo apt remove nodejs npm
+```
+
+Next, install the original `web-ext` normally.
 
 ```bash
 $ sudo npm install -g web-ext
 ```
 
-Then clone this modified version and build it.
+And clone this modified version, then build it.
+
+On Linux:
 
 ```bash
+$ cd /tmp
 $ git clone https://github.com/piroor/web-ext.git
 $ cd web-ext
 $ git checkout for-dogfooding
@@ -14,15 +28,26 @@ $ npm install .
 $ node_modules/.bin/grunt build
 ```
 
-On Windows, you'll need to run `node_modules\.bin\grunt build` instead.
+On Windows:
 
-Finally, copy built files to the location of originals. For example:
+```bash
+> cd %temp%
+> git clone https://github.com/piroor/web-ext.git
+> cd web-ext
+> git checkout for-dogfooding
+> npm install .
+> node_modules\.bin\grunt build
+```
+
+Finally, copy built files to the location of originals.
+
+On Linux:
 
 ```bash
 $ sudo cp dist/web-ext* /usr/local/lib/node_modules/web-ext/dist/
 ```
 
-On Windows, you'll need to copy files to different location like:
+On Windows:
 
 ```
 > copy dist\web-ext* %AppData%\npm\web-ext\dist\
