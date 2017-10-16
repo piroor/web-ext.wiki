@@ -16,13 +16,13 @@ $ node_modules/.bin/grunt build
 
 On Windows, you'll need to run `node_modules\.bin\grunt build` instead.
 
-Finally, copy modified files to the original one. For example:
+Finally, copy built files to the location of originals. For example:
 
 ```bash
 $ sudo cp dist/web-ext* /usr/local/lib/node_modules/web-ext/dist/
 ```
 
-On Windows, you'll need to copy to different location like:
+On Windows, you'll need to copy files to different location like:
 
 ```
 > copy dist\web-ext* %AppData%\npm\web-ext\dist\
