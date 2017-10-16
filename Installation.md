@@ -31,5 +31,9 @@ On Windows, you'll need to copy files to different location like:
 Now you can run Firefox with multiple addons from their source, with static profile.
 
 ```bash
-$ web-ext run --firefox=/full/path/to/firefox --keep-profile-changes-completely --source-dir=/full/path/to/addon1,/full/path/to/addon2,/full/path/to/addon3
+$ web-ext run --firefox=/full/path/to/firefox \
+              --keep-profile-changes-completely \
+              --source-dir=/full/path/to/addon1,/full/path/to/addon2,/full/path/to/addon3
 ```
+
+Note that you need to specify all paths as full paths.
