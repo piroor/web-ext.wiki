@@ -19,7 +19,7 @@ $ sudo npm install -g web-ext
 
 On Windows:
 
-```bash
+```
 > npm install -g web-ext
 ```
 
