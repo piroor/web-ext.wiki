@@ -1,6 +1,5 @@
 At first prepare required environment, Node.js LTS.
-On Windows, you just need to install the version from the installer.
-On Ubuntu or Debian, `n` seems the easiest way like:
+On Linux (I'm using Ubuntu and Debian), `n` seems the easiest way like:
 
 ```bash
 $ sudo apt install nodejs npm
@@ -9,14 +8,22 @@ $ sudo n lts
 $ sudo apt remove nodejs npm
 ```
 
+On Windows, you just need to install the version from the installer.
+
 Next, install the original `web-ext` normally.
+On Linux:
 
 ```bash
 $ sudo npm install -g web-ext
 ```
 
-And clone this modified version, then build it.
+On Windows:
 
+```bash
+> npm install -g web-ext
+```
+
+And clone this modified version, then build it.
 On Linux:
 
 ```bash
@@ -30,7 +37,7 @@ $ node_modules/.bin/grunt build
 
 On Windows:
 
-```bash
+```
 > cd %temp%
 > git clone https://github.com/piroor/web-ext.git
 > cd web-ext
@@ -40,7 +47,6 @@ On Windows:
 ```
 
 Finally, copy built files to the location of originals.
-
 On Linux:
 
 ```bash
