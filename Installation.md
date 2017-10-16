@@ -1,7 +1,7 @@
 First, install the original `web-ext` normally.
 
 ```bash
-$ npm install -g web-ext
+$ sudo npm install -g web-ext
 ```
 
 Then clone this modified version and build it.
@@ -14,8 +14,16 @@ $ npm install .
 $ node_modules/.bin/grunt build
 ```
 
+On Windows, you'll need to run `node_modules\.bin\grunt build` instead.
+
 Finally, copy modified files to the original one. For example:
 
 ```bash
-$ sudo cp ./dist/web-ext* /usr/local/lib/node_modules/web-ext/dist/
+$ sudo cp dist/web-ext* /usr/local/lib/node_modules/web-ext/dist/
+```
+
+On Windows, you'll need to copy to different location like:
+
+```
+> copy dist\web-ext* %AppData%\npm\web-ext\dist\
 ```
