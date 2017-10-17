@@ -6,6 +6,7 @@ $ sudo apt install nodejs npm
 $ sudo npm install -g n
 $ sudo n lts
 $ sudo apt remove nodejs npm
+$ sudo ln -s /usr/local/bin/node /usr/bin/node
 ```
 
 On Windows, you just need to install the version from the installer.
