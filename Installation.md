@@ -64,6 +64,7 @@ Now you can run Firefox with multiple addons from their source, with static prof
 
 ```bash
 $ web-ext run --firefox=/full/path/to/firefox \
+              --allow-remote \
               --keep-profile-changes-completely \
               --source-dir=/full/path/to/addon1,/full/path/to/addon2,/full/path/to/addon3
 ```
