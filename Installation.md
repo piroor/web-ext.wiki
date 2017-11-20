@@ -36,6 +36,13 @@ On Windows:
 $ npm install -g .
 ```
 
+And you need to [apply a patch for `firefox-client/lib/client.js`](https://github.com/harthur/firefox-client/pull/16) to use existing profile with many tabs (see also [an issue I filed at firefox-client](https://github.com/harthur/firefox-client/issues/15) and [web-ext](https://github.com/mozilla/web-ext/issues/1133)). For example, on Ubuntu:
+
+```bash
+$ client_js=/usr/local/lib/node_modules/web-ext/node_modules/firefox-client/lib/client.js
+$ if ! grep tabListChanged $client_js; then sudo sed -r -i -e 's/(var unsolicitedEvents = \{)/\1"tabListChanged":"tabListChanged",/' $client_js; fi
+```
+
 Now you can run Firefox with multiple addons from their source, with static profile.
 
 ```bash
