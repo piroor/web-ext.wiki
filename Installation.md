@@ -36,7 +36,7 @@ On Windows:
 > npm install -g .
 ```
 
-And you need to [apply a patch for `firefox-client/lib/client.js`](https://github.com/harthur/firefox-client/pull/16) to use existing profile with many tabs (see also [an issue I filed at firefox-client](https://github.com/harthur/firefox-client/issues/15) and [web-ext](https://github.com/mozilla/web-ext/issues/1133)). For example, on Ubuntu:
+And you need to [apply a patch for `firefox-client/lib/client.js`](https://github.com/harthur/firefox-client/pull/16/files) to use existing profile with many tabs (see also [an issue I filed at firefox-client](https://github.com/harthur/firefox-client/issues/15) and [web-ext](https://github.com/mozilla/web-ext/issues/1133)). For example, on Ubuntu:
 
 ```bash
 $ find /usr/local/lib/node_modules -path '*/firefox-client/lib/client.js' |
