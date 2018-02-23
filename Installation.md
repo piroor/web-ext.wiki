@@ -39,7 +39,13 @@ On Windows:
 And you need to [apply a patch for `firefox-client/lib/client.js`](https://github.com/harthur/firefox-client/pull/16) to use existing profile with many tabs (see also [an issue I filed at firefox-client](https://github.com/harthur/firefox-client/issues/15) and [web-ext](https://github.com/mozilla/web-ext/issues/1133)). For example, on Ubuntu:
 
 ```bash
-$ find /usr/local/lib/node_modules -path '*/firefox-client/lib/client.js' | while read client_js; do if ! grep tabListChanged $client_js; then sudo sed -r -i -e 's/(var unsolicitedEvents = \{)/\1"tabListChanged":"tabListChanged",/' $client_js; fi; done
+$ find /usr/local/lib/node_modules -path '*/firefox-client/lib/client.js' |
+    while read client_js
+    do
+      if ! grep tabListChanged $client_js
+        then sudo sed -r -i -e 's/(var unsolicitedEvents = \{)/\1"tabListChanged":"tabListChanged",/' $client_js
+      fi
+    done
 ```
 
 On Windows you'll need to update two files `%AppData%\npm\node_modules\web-ext\node_modules\firefox-client\lib\client.js` and `%AppData%\npm\node_modules\web-ext\node_modules\node-firefox-connect\node_modules\firefox-client\lib\client.js`.
