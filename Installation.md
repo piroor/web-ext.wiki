@@ -43,7 +43,7 @@ $ find /usr/local/lib/node_modules -path '*/firefox-client/lib/client.js' |
     while read client_js
     do
       if ! grep tabListChanged $client_js
-        then sudo sed -r -i -e 's/(var unsolicitedEvents = \{)/\1"tabListChanged":"tabListChanged",/' $client_js
+        then sudo sed -r -i -e 's/(var unsolicitedEvents = \{)/\1"tabListChanged":"tabListChanged","tabDetached":"tabDetached",/' $client_js
       fi
     done
 ```
