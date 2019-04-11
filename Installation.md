@@ -1,3 +1,5 @@
+# Installation
+
 At first prepare required environment, Node.js LTS.
 On Linux (I'm using Ubuntu and Debian), `n` seems the easiest way like:
 
@@ -61,3 +63,29 @@ $ web-ext run --firefox=/full/path/to/firefox \
 ```
 
 Note that you need to specify all paths as full paths.
+
+# Usecase
+
+For example, on Windows PC I'm using two batch files, `start-firefox-release.bat`:
+
+```batch
+@echo off
+set FIREFOX=C:\Program Files\Mozilla Firefox\firefox.exe
+set PROFILE=C:\Users\(username)\AppData\Roaming\Mozilla\Firefox\Profiles\(random).default
+set BASE=C:\Users\(username)\codes
+set ADDONS=%BASE%\treestyletab\webextensions,%BASE%\multipletab\webextensions,%BASE%\aggregate-tabs-to-main-window,%BASE%\copy-selected-tabs-to-clipboard,%BASE%\save-selected-tabs-to-files,%BASE%\popupalt,%BASE%\textlink\webextensions,%BASE%\secondsearch\webextensions
+
+web-ext run --firefox="%FIREFOX%" --firefox-profile="%PROFILE%" --keep-profile-changes-completely --allow-remote --source-dir="%ADDONS%"
+```
+
+and `start-firefox-nightly.bat`:
+
+```batch
+@echo off
+set FIREFOX=C:\Program Files\Firefox Nightly\firefox.exe
+set PROFILE=C:\Users\(username)\AppData\Roaming\Mozilla\Firefox\Profiles\(random).nightly
+set BASE=C:\Users\(username)\codes
+set ADDONS=%BASE%\treestyletab\webextensions,%BASE%\multipletab\webextensions,%BASE%\aggregate-tabs-to-main-window,%BASE%\copy-selected-tabs-to-clipboard,%BASE%\save-selected-tabs-to-files,%BASE%\popupalt,%BASE%\textlink\webextensions,%BASE%\secondsearch\webextensions
+
+web-ext run --firefox="%FIREFOX%" --firefox-profile="%PROFILE%" --keep-profile-changes-completely --source-dir="%ADDONS%"
+```
