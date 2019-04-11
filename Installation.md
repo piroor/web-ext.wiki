@@ -66,7 +66,7 @@ Note that you need to specify all paths as full paths.
 
 # Usecase
 
-For example, on Windows PC I'm using two batch files, `start-firefox-release.bat`:
+For example, on a Windows PC I'm using two batch files, `start-firefox-release.bat`:
 
 ```batch
 @echo off
@@ -75,7 +75,7 @@ set PROFILE=C:\Users\(username)\AppData\Roaming\Mozilla\Firefox\Profiles\(random
 set BASE=C:\Users\(username)\codes
 set ADDONS=%BASE%\treestyletab\webextensions,%BASE%\multipletab\webextensions,%BASE%\aggregate-tabs-to-main-window,%BASE%\copy-selected-tabs-to-clipboard,%BASE%\save-selected-tabs-to-files,%BASE%\popupalt,%BASE%\textlink\webextensions,%BASE%\secondsearch\webextensions
 
-web-ext run --firefox="%FIREFOX%" --firefox-profile="%PROFILE%" --keep-profile-changes-completely --allow-remote --source-dir="%ADDONS%"
+web-ext run --allow-remote --firefox="%FIREFOX%" --firefox-profile="%PROFILE%" --keep-profile-changes-completely --source-dir="%ADDONS%"
 ```
 
 and `start-firefox-nightly.bat`:
@@ -89,3 +89,5 @@ set ADDONS=%BASE%\treestyletab\webextensions,%BASE%\multipletab\webextensions,%B
 
 web-ext run --firefox="%FIREFOX%" --firefox-profile="%PROFILE%" --keep-profile-changes-completely --source-dir="%ADDONS%"
 ```
+
+There are some differences, including `--allow-remote`. I give the option only for the release version, because I'm ordinarily using it instead of Nightly.
