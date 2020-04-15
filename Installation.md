@@ -21,8 +21,8 @@ $ cd /tmp
 $ git clone https://github.com/piroor/web-ext.git
 $ cd web-ext
 $ git checkout for-dogfooding
-$ npm install .
-$ node_modules/.bin/grunt build
+$ npm install --save-dev .
+$ npm run build
 $ sudo npm install -g .
 ```
 
@@ -33,8 +33,8 @@ On Windows:
 > git clone https://github.com/piroor/web-ext.git
 > cd web-ext
 > git checkout for-dogfooding
-> npm install .
-> node_modules\.bin\grunt build
+> npm install --save-dev .
+> npm run build
 > npm install -g .
 ```
 
